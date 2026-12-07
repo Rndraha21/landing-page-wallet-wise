@@ -1,0 +1,78 @@
+import {
+  Plus,
+  LayoutDashboard,
+  WalletCards,
+} from "lucide-react";
+
+const steps = [
+  {
+    number: "01",
+    title: "Mulai dari Beranda",
+    description:
+      "Lihat Total Saldo, pemasukan dan pengeluaran, serta Transaksi Terakhir.",
+    icon: LayoutDashboard,
+  },
+  {
+    number: "02",
+    title: "Tambah transaksi",
+    description:
+      "Pilih Tambah di navigasi bawah untuk mencatat pemasukan atau pengeluaran.",
+    icon: Plus,
+  },
+  {
+    number: "03",
+    title: "Pantau Dompet & Utang",
+    description:
+      "Buka Dompet untuk saldo per dompet, lalu Utang untuk sisa kewajiban dan jatuh tempo.",
+    icon: WalletCards,
+  },
+];
+
+export function WorkflowSection() {
+  return (
+    <section
+      id="alur"
+      aria-labelledby="workflow-title"
+      className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-20"
+    >
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-hover">
+          MULAI DENGAN MUDAH
+        </p>
+        <h2
+          id="workflow-title"
+          className="mt-3 text-3xl font-extrabold tracking-tight text-neutral-dark sm:text-4xl"
+        >
+          Tiga langkah untuk mulai lebih teratur.
+        </h2>
+        <p className="mt-4 text-sm leading-relaxed text-neutral-dark/75 sm:text-base">
+          Catat yang terjadi, pantau ringkasannya, dan rencanakan kewajibanmu.
+        </p>
+      </div>
+
+      <div className="mt-9 grid gap-4 md:grid-cols-3">
+        {steps.map(({ number, title, description, icon: Icon }) => (
+          <article
+            key={number}
+            className="relative rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold tracking-widest text-primary-hover">
+                {number}
+              </span>
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary-hover">
+                <Icon aria-hidden="true" className="h-5 w-5" />
+              </span>
+            </div>
+            <h3 className="mt-5 text-base font-bold text-neutral-dark">
+              {title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-muted">
+              {description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

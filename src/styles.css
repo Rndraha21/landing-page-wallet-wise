@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-hover: var(--tertiary-hover);
+  --color-tertiary-soft: var(--tertiary-soft);
+  --color-neutral-dark: var(--neutral-dark);
+  --color-neutral-muted: var(--neutral-muted);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --shadow-card: var(--card-shadow);
+}
+
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  --primary: #00846f;
+  --primary-hover: #006b5a;
+  --primary-soft: rgba(0, 132, 111, 0.14);
+  --secondary: #20a38b;
+  --secondary-hover: #198571;
+  --secondary-soft: rgba(32, 163, 139, 0.14);
+  --tertiary: #f59e0b;
+  --tertiary-hover: #b45309;
+  --tertiary-soft: rgba(245, 158, 11, 0.16);
+  --neutral-dark: #0f2e28;
+  --neutral-muted: #5b736e;
+  --bg: #dfeeea;
+  --surface: #e6f4f0;
+  --surface-soft: #d2e7e1;
+  --border: #bdd6cf;
+  --success: #00846f;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --card-shadow:
+    0 8px 20px -6px rgba(15, 46, 40, 0.08),
+    0 2px 6px -1px rgba(15, 46, 40, 0.04);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--neutral-dark);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.phone-screen-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.phone-screen-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
