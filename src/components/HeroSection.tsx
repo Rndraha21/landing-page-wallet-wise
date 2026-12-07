@@ -1,5 +1,10 @@
 import { ArrowDownToLine, ArrowRight } from "lucide-react";
-import { APK_DOWNLOAD_URL, APK_FILENAME } from "../constants";
+import {
+  APK_DOWNLOAD_URL,
+  APK_FILE_SIZE,
+  APK_FILENAME,
+  APK_VERSION,
+} from "../constants";
 import { DebtPhoneScreen, HomePhoneScreen, PhoneFrame } from "./PhoneMockup";
 
 export function HeroSection() {
@@ -47,7 +52,9 @@ export function HeroSection() {
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </a>
           </div>
-          <p className="mt-4 text-xs text-white/70">Versi 1.0.1 · APK 8,7 MB</p>
+          <p className="mt-4 text-xs text-white/70">
+            Versi {APK_VERSION} · APK {APK_FILE_SIZE}{" "}
+          </p>
         </div>
 
         <div

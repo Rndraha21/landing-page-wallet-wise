@@ -1,5 +1,10 @@
 import { ArrowDownToLine } from "lucide-react";
-import { APK_DOWNLOAD_URL, APK_FILENAME } from "../constants";
+import {
+  APK_DOWNLOAD_URL,
+  APK_FILE_SIZE,
+  APK_FILENAME,
+  APK_VERSION,
+} from "../constants";
 
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -25,7 +30,8 @@ export function SiteFooter() {
             Unduh Wallet Wise
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-white/80">
-            Unduh aplikasi Android Wallet Wise versi 1.0.1 (8,7 MB).
+            Unduh aplikasi Android Wallet Wise versi {APK_VERSION} (
+            {APK_FILE_SIZE}).
           </p>
           <a
             href={APK_DOWNLOAD_URL}
