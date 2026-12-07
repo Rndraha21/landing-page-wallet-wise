@@ -1,13 +1,6 @@
-import {
-  ArrowDownToLine,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowDownToLine, ArrowRight } from "lucide-react";
 import { APK_DOWNLOAD_URL, APK_FILENAME } from "../constants";
-import {
-  DebtPhoneScreen,
-  HomePhoneScreen,
-  PhoneFrame,
-} from "./PhoneMockup";
+import { DebtPhoneScreen, HomePhoneScreen, PhoneFrame } from "./PhoneMockup";
 
 export function HeroSection() {
   return (
@@ -19,7 +12,10 @@ export function HeroSection() {
       <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-4">
         <div className="max-w-2xl py-3 lg:py-8">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold tracking-wide text-white">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-primary" />
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-primary"
+            />
             KEUANGAN PERSONAL, LEBIH TERATUR
           </p>
           <h1
@@ -51,9 +47,7 @@ export function HeroSection() {
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </a>
           </div>
-          <p className="mt-4 text-xs text-white/70">
-            Versi 1.0.0 · APK 8,7 MB
-          </p>
+          <p className="mt-4 text-xs text-white/70">Versi 1.0.1 · APK 8,7 MB</p>
         </div>
 
         <div

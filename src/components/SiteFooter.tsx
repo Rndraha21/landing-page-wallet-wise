@@ -25,7 +25,7 @@ export function SiteFooter() {
             Unduh Wallet Wise
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-white/80">
-            Unduh aplikasi Android Wallet Wise versi 1.0.0 (8,7 MB).
+            Unduh aplikasi Android Wallet Wise versi 1.0.1 (8,7 MB).
           </p>
           <a
             href={APK_DOWNLOAD_URL}
@@ -41,7 +41,10 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <nav aria-label="Navigasi cepat" className="flex flex-wrap gap-x-5 gap-y-3">
+        <nav
+          aria-label="Navigasi cepat"
+          className="flex flex-wrap gap-x-5 gap-y-3"
+        >
           {[
             ["Beranda", "#beranda"],
             ["Fitur", "#fitur"],
