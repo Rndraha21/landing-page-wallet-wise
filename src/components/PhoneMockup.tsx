@@ -1,6 +1,7 @@
 import {
   Banknote,
   BatteryFull,
+  ChartPie,
   ChevronLeft,
   Eye,
   Home,
@@ -31,7 +32,7 @@ function PhoneNavigation({ active }: { active: PhoneScreen }) {
   const items = [
     { label: "Beranda", icon: Home, screen: "home" as const },
     { label: "Transaksi", icon: ReceiptText, screen: null },
-    { label: "Tambah", icon: Plus, screen: null, isAction: true },
+    { label: "Budget", icon: ChartPie, screen: null },
     { label: "Dompet", icon: Wallet, screen: null },
     { label: "Utang", icon: Banknote, screen: "debts" as const },
   ];
@@ -41,7 +42,7 @@ function PhoneNavigation({ active }: { active: PhoneScreen }) {
       aria-label={`Navigasi contoh ${active === "home" ? "Beranda" : "Utang"}`}
       className="grid min-h-16 shrink-0 grid-cols-5 items-end border-t-2 border-border bg-surface px-0.5 pb-1.5 pt-1"
     >
-      {items.map(({ label, icon: Icon, screen, isAction }) => {
+      {items.map(({ label, icon: Icon, screen }) => {
         const selected = screen === active;
         return (
           <div
@@ -52,13 +53,9 @@ function PhoneNavigation({ active }: { active: PhoneScreen }) {
             }`}
           >
             <span
-              className={
-                isAction
-                  ? "-mt-6 mb-1 flex h-9 w-12 items-center justify-center rounded-[1.25rem] border-2 border-border bg-primary text-white shadow-md"
-                  : `flex h-9 w-9 items-center justify-center py-1 ${
-                      selected ? "rounded-2xl bg-primary/20" : ""
-                    }`
-              }
+              className={`flex h-9 w-9 items-center justify-center py-1 ${
+                selected ? "rounded-2xl bg-primary/20" : ""
+              }`}
             >
               <Icon aria-hidden="true" className="h-5 w-5" />
             </span>
@@ -80,7 +77,7 @@ function ExampleLabel() {
 
 export function HomePhoneScreen() {
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="relative flex min-h-0 flex-1 flex-col">
       <div className="phone-screen-scroll min-h-0 flex-1 space-y-2 px-3 pb-2 pt-2">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
@@ -170,6 +167,12 @@ export function HomePhoneScreen() {
           </div>
         </section>
       </div>
+      <span
+        aria-hidden="true"
+        className="absolute bottom-[4.75rem] right-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-primary text-white shadow-md"
+      >
+        <Plus className="h-5 w-5" />
+      </span>
       <PhoneNavigation active="home" />
     </div>
   );

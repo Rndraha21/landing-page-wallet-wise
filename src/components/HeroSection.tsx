@@ -31,9 +31,8 @@ export function HeroSection() {
             <span className="block text-primary">Spend Wise.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-            Uang yang tidak terlacak dan utang yang terlupa bisa bikin keuangan
-            berantakan. Kelola transaksi, dompet, dan jadwal utang dalam satu
-            aplikasi.
+            Atur budget bulanan, catat transaksi, pantau dompet, dan kelola
+            utang dalam satu aplikasi.
           </p>
           <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row">
             <a

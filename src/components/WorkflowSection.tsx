@@ -16,14 +16,14 @@ const steps = [
     number: "02",
     title: "Tambah transaksi",
     description:
-      "Pilih Tambah di navigasi bawah untuk mencatat pemasukan atau pengeluaran.",
+      "Tekan tombol + di Beranda untuk mencatat pemasukan atau pengeluaran.",
     icon: Plus,
   },
   {
     number: "03",
-    title: "Pantau Dompet & Utang",
+    title: "Pantau Budget, Dompet & Utang",
     description:
-      "Buka Dompet untuk saldo per dompet, lalu Utang untuk sisa kewajiban dan jatuh tempo.",
+      "Tinjau batas bulanan, saldo per dompet, serta sisa kewajiban dan jatuh tempo.",
     icon: WalletCards,
   },
 ];

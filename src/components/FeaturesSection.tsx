@@ -1,19 +1,23 @@
 import {
   ArrowLeftRight,
+  Bell,
   CalendarClock,
-  LayoutDashboard,
+  Palette,
+  PieChart,
   WalletCards,
 } from "lucide-react";
 
 const features = [
   {
     title: "Catat transaksi",
-    description: "Catat pemasukan dan pengeluaran agar arus uangmu jelas.",
+    description:
+      "Catat pemasukan dan pengeluaran dengan kategori kustom, lalu cari dan saring riwayatnya.",
     icon: ArrowLeftRight,
   },
   {
-    title: "Pantau dompet",
-    description: "Cek saldo setiap dompet dan perubahan dari transaksi.",
+    title: "Pantau dompet & arus uang",
+    description:
+      "Cek saldo dan transaksi per dompet, pilih periode, lalu ekspor laporan PDF.",
     icon: WalletCards,
   },
   {
@@ -22,9 +26,21 @@ const features = [
     icon: CalendarClock,
   },
   {
-    title: "Pahami arus uang",
-    description: "Tinjau total saldo, pemasukan, pengeluaran, dan transaksi terbaru.",
-    icon: LayoutDashboard,
+    title: "Atur budget bulanan",
+    description:
+      "Tetapkan batas pengeluaran total dan per kategori, lalu pantau pemakaiannya tiap bulan.",
+    icon: PieChart,
+  },
+  {
+    title: "Pengingat harian",
+    description:
+      "Atur waktu notifikasi agar kamu ingat mencatat transaksi setiap hari.",
+    icon: Bell,
+  },
+  {
+    title: "Pilih tema",
+    description: "Pilih tema terang, gelap, atau ikuti pengaturan sistem.",
+    icon: Palette,
   },
 ];
 
