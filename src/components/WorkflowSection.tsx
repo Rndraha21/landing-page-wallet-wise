@@ -43,10 +43,11 @@ export function WorkflowSection() {
           id="workflow-title"
           className="mt-3 text-3xl font-extrabold tracking-tight text-neutral-dark sm:text-4xl"
         >
-          Tiga langkah untuk mulai lebih teratur.
+          Mulai catat hari ini, biar nggak nebak-nebak nanti.
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-neutral-dark/75 sm:text-base">
-          Catat yang terjadi, pantau ringkasannya, dan rencanakan kewajibanmu.
+          Catat uang masuk dan keluar, cek ringkasan, lalu lihat apakah
+          pengeluaranmu masih sesuai rencana.
         </p>
       </div>
 

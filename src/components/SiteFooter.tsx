@@ -55,6 +55,7 @@ export function SiteFooter() {
             ["Beranda", "#beranda"],
             ["Fitur", "#fitur"],
             ["Cara kerja", "#alur"],
+            ["Tim & kontak", "#tim"],
           ].map(([label, href]) => (
             <a
               key={href}

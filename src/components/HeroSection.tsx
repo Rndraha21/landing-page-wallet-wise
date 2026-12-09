@@ -16,23 +16,18 @@ export function HeroSection() {
     >
       <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-4">
         <div className="max-w-2xl py-3 lg:py-8">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold tracking-wide text-white">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-primary"
-            />
-            KEUANGAN PERSONAL, LEBIH TERATUR
-          </p>
           <h1
             id="hero-title"
             className="text-[clamp(2.65rem,6vw,5.1rem)] font-extrabold leading-[1.03] tracking-tight text-white"
           >
-            Track Smart,
-            <span className="block text-primary">Spend Wise.</span>
+            Uang baru masuk,
+            <span className="block text-primary">kok tahu-tahu habis?</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-            Atur budget bulanan, catat transaksi, pantau dompet, dan kelola
-            utang dalam satu aplikasi.
+            Wallet Wise hadir dengan semangat “track smart, spend wise” untuk
+            bantu mahasiswa dan siapa pun yang sering bingung uangnya ke mana.
+            Catat pengeluaran, atur budget, dan pantau saldo biar kamu tahu
+            kondisi uangmu tanpa perlu menebak-nebak.
           </p>
           <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row">
             <a
@@ -58,17 +53,17 @@ export function HeroSection() {
 
         <div
           aria-label="Contoh tampilan aplikasi Wallet Wise"
-          className="relative mx-auto h-[33rem] w-full max-w-[35rem] sm:h-[36rem] lg:h-[39rem]"
+          className="relative mx-auto h-132 w-full max-w-140 sm:h-144 lg:h-156"
         >
           <PhoneFrame
             label="Contoh layar Utang Wallet Wise"
-            className="absolute right-[2%] top-0 z-0 h-[27rem] w-[15rem] sm:right-[12%] sm:h-[29rem] sm:w-[15rem] lg:right-[18%] lg:h-[30rem] lg:w-[15rem]"
+            className="absolute right-[2%] top-0 z-0 h-108 w-60 sm:right-[12%] sm:h-116 sm:w-60 lg:right-[18%] lg:h-120 lg:w-60"
           >
             <DebtPhoneScreen />
           </PhoneFrame>
           <PhoneFrame
             label="Contoh layar Beranda Wallet Wise"
-            className="absolute bottom-0 left-[2%] z-10 h-[29rem] w-[15.5rem] sm:left-[7%] sm:h-[32rem] sm:w-[16rem] lg:left-[4%] lg:h-[33rem] lg:w-[16.25rem]"
+            className="absolute bottom-0 left-[2%] z-10 h-116 w-62 sm:left-[7%] sm:h-128 sm:w-[16rem] lg:left-[4%] lg:h-132 lg:w-65"
           >
             <HomePhoneScreen />
           </PhoneFrame>

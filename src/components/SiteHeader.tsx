@@ -1,6 +1,7 @@
 const navigation = [
   { label: "Fitur", href: "#fitur" },
   { label: "Cara kerja", href: "#alur" },
+  { label: "Tim", href: "#tim" },
 ];
 
 export function SiteHeader() {

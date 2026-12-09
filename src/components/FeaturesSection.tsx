@@ -59,11 +59,11 @@ export function FeaturesSection() {
           id="features-title"
           className="mt-3 text-3xl font-extrabold tracking-tight text-neutral-dark sm:text-4xl"
         >
-          Hal penting untuk mengelola uang, dalam satu tempat.
+          Cari tahu uangmu pergi ke mana.
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-neutral-dark/75 sm:text-base">
-          Dari transaksi sehari-hari sampai jadwal utang, catat dan pantau
-          dengan lebih mudah.
+          Dari jajan harian sampai tagihan dan utang, catat semuanya dan pantau
+          dalam satu tempat.
         </p>
       </div>
 
