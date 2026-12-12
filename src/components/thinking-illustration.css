@@ -1,0 +1,102 @@
+.faq-thinker {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin-top: 16px;
+}
+
+.faq-orbit {
+  animation: faq-orbit 5s linear infinite;
+}
+.faq-person {
+  animation: faq-breathe 4.8s ease-in-out infinite;
+}
+.faq-head {
+  transform-origin: 187px 146px;
+  animation: faq-ponder 6s ease-in-out infinite;
+}
+.faq-hand {
+  transform-origin: 247px 212px;
+  animation: faq-ponder 6s -0.55s ease-in-out infinite reverse;
+}
+.faq-brow {
+  animation: faq-brow 6s ease-in-out infinite;
+}
+.faq-eyes {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: faq-blink 5.4s ease-in-out infinite;
+}
+.faq-bubble {
+  animation: faq-float 3.6s ease-in-out infinite;
+}
+.faq-question {
+  animation: faq-float 4.2s -1.6s ease-in-out infinite;
+}
+
+@keyframes faq-orbit {
+  to {
+    stroke-dashoffset: -50;
+  }
+}
+@keyframes faq-breathe {
+  50% {
+    translate: 0 -3px;
+  }
+}
+@keyframes faq-ponder {
+  0%,
+  100% {
+    rotate: -3deg;
+  }
+  40%,
+  60% {
+    rotate: 7deg;
+  }
+}
+@keyframes faq-brow {
+  36%,
+  58% {
+    translate: 0 -3px;
+  }
+}
+@keyframes faq-blink {
+  0%,
+  42%,
+  48%,
+  100% {
+    scale: 1 1;
+  }
+  45% {
+    scale: 1 0.07;
+  }
+}
+@keyframes faq-float {
+  50% {
+    translate: 0 -9px;
+  }
+}
+@keyframes faq-shimmer {
+  50% {
+    opacity: 0.57;
+  }
+}
+
+@media (max-width: 767px) {
+  .faq-thinker {
+    width: min(100%, 245px);
+    margin-inline: auto;
+    margin-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-thinker g,
+  .faq-orbit {
+    animation: none;
+  }
+  .faq-thinker .faq-bubble,
+  .faq-thinker .faq-question {
+    animation: faq-shimmer 7s ease-in-out infinite;
+  }
+}

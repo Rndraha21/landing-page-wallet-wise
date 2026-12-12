@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ThinkingIllustration } from "./ThinkingIllustration";
 import {
   ArrowDownToLine,
   ArrowUpRight,
@@ -240,6 +241,7 @@ export function Questions() {
           <a href="#tim">
             Tanya langsung ke tim <ArrowUpRight size={17} />
           </a>
+          <ThinkingIllustration />
         </div>
         <div className="question-list">
           {faq.map(([question, answer]) => (
