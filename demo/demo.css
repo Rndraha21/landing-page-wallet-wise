@@ -1,0 +1,60 @@
+@import "../../WalletWise/src/index.css";
+@source '../../WalletWise/src';
+html {
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+body {
+  margin: 0;
+}
+button,
+a,
+label[for] {
+  cursor: pointer;
+}
+dialog::backdrop {
+  background: rgb(2 24 21/0.6);
+  backdrop-filter: blur(3px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.offer {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 26px 22px 30px;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--surface);
+  color: var(--neutral-dark);
+}
+.offer a,
+.offer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 15px;
+}
+.offer a {
+  background: var(--primary);
+  color: white;
+  margin-top: 20px;
+}
+.offer p {
+  font-size: 14px;
+  color: var(--neutral-muted);
+  margin-top: 8px;
+}
+.offer h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 15px;
+}

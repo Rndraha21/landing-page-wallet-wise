@@ -1,27 +1,29 @@
-import { ArrowDownToLine, ArrowRight } from "lucide-react";
+import { ArrowDownToLine, Smartphone } from "lucide-react";
+import { useState } from "react";
 import {
   APK_DOWNLOAD_URL,
   APK_FILE_SIZE,
   APK_FILENAME,
   APK_VERSION,
 } from "../constants";
-import { DebtPhoneScreen, HomePhoneScreen, PhoneFrame } from "./PhoneMockup";
+import { InteractivePhone } from "./InteractivePhone";
 
 export function HeroSection() {
+  const [expanded, setExpanded] = useState(false);
   return (
     <section
       id="beranda"
       aria-labelledby="hero-title"
       className="bg-neutral-dark px-5 pb-8 pt-8 sm:px-8 sm:pt-12 lg:py-12"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-4">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 min-[850px]:grid-cols-[1.04fr_0.96fr] lg:gap-4">
         <div className="max-w-2xl py-3 lg:py-8">
           <h1
             id="hero-title"
             className="text-[clamp(2.65rem,6vw,5.1rem)] font-extrabold leading-[1.03] tracking-tight text-white"
           >
             Uang baru masuk,
-            <span className="block text-primary">kok tahu-tahu habis?</span>
+            <span className="block text-[#54d5b4]">kok tahu-tahu habis?</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
             Wallet Wise hadir dengan semangat “track smart, spend wise” untuk
@@ -38,36 +40,21 @@ export function HeroSection() {
               <ArrowDownToLine aria-hidden="true" className="h-4 w-4" />
               Unduh APK
             </a>
-            <a
-              href="#alur"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/25 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/25 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Lihat cara kerja
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </a>
+              <Smartphone aria-hidden="true" className="h-4 w-4" />
+              Coba demo
+            </button>
           </div>
           <p className="mt-4 text-xs text-white/70">
             Versi {APK_VERSION} · APK {APK_FILE_SIZE}{" "}
           </p>
         </div>
 
-        <div
-          aria-label="Contoh tampilan aplikasi Wallet Wise"
-          className="relative mx-auto h-132 w-full max-w-140 sm:h-144 lg:h-156"
-        >
-          <PhoneFrame
-            label="Contoh layar Utang Wallet Wise"
-            className="absolute right-[2%] top-0 z-0 h-108 w-60 sm:right-[12%] sm:h-116 sm:w-60 lg:right-[18%] lg:h-120 lg:w-60"
-          >
-            <DebtPhoneScreen />
-          </PhoneFrame>
-          <PhoneFrame
-            label="Contoh layar Beranda Wallet Wise"
-            className="absolute bottom-0 left-[2%] z-10 h-116 w-62 sm:left-[7%] sm:h-128 sm:w-[16rem] lg:left-[4%] lg:h-132 lg:w-65"
-          >
-            <HomePhoneScreen />
-          </PhoneFrame>
-        </div>
+        <InteractivePhone expanded={expanded} setExpanded={setExpanded} />
       </div>
     </section>
   );

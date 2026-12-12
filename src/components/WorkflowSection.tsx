@@ -1,8 +1,4 @@
-import {
-  Plus,
-  LayoutDashboard,
-  WalletCards,
-} from "lucide-react";
+import { Plus, LayoutDashboard, WalletCards } from "lucide-react";
 
 const steps = [
   {
@@ -51,7 +47,40 @@ export function WorkflowSection() {
         </p>
       </div>
 
-      <div className="mt-9 grid gap-4 md:grid-cols-3">
+      <div className="workflow-track mt-9 grid gap-4 md:grid-cols-3" data-draw>
+        <svg
+          className="workflow-route"
+          viewBox="0 0 900 84"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M150 43 C255 -37 333 104 450 43 S650 7 750 43"
+            stroke="#9bcac0"
+            strokeDasharray="5 6"
+            strokeWidth="2"
+          />
+          <path
+            className="draw-path"
+            pathLength="1"
+            d="M150 43 C255 -37 333 104 450 43 S650 7 750 43"
+            stroke="#00846f"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          {[150, 450, 750].map((x) => (
+            <circle
+              key={x}
+              cx={x}
+              cy="43"
+              r="8"
+              fill="#00846f"
+              stroke="#dfeeea"
+              strokeWidth="4"
+            />
+          ))}
+        </svg>
         {steps.map(({ number, title, description, icon: Icon }) => (
           <article
             key={number}

@@ -4,15 +4,26 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { TeamSection } from "./components/TeamSection";
 import { WorkflowSection } from "./components/WorkflowSection";
+import {
+  SpendingStory,
+  ReceiptStory,
+  Questions,
+} from "./components/ProductStories";
+import { useScrollMotion } from "./useScrollMotion";
+import "./stories.css";
 
 export default function App() {
+  useScrollMotion();
   return (
     <>
       <SiteHeader />
       <main>
         <HeroSection />
+        <SpendingStory />
         <FeaturesSection />
+        <ReceiptStory />
         <WorkflowSection />
+        <Questions />
         <TeamSection />
       </main>
       <SiteFooter />

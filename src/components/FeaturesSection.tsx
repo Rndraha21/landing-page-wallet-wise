@@ -67,7 +67,7 @@ export function FeaturesSection() {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
         {features.map(({ title, description, icon: Icon }) => (
           <article
             key={title}

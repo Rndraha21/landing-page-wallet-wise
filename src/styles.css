@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
-@import "tailwindcss";
+@import "tailwindcss" source("./");
 
 @theme {
   --color-primary: var(--primary);
@@ -52,7 +52,7 @@
 }
 
 body {
-  min-width: 320px;
+  min-width: min(320px, 100%);
   margin: 0;
   background: var(--bg);
   color: var(--neutral-dark);
