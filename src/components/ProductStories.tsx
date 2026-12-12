@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ThinkingIllustration } from "./ThinkingIllustration";
 import {
-  ArrowDownToLine,
   ArrowUpRight,
   ChevronDown,
   Coffee,
@@ -9,8 +8,22 @@ import {
   ScanLine,
 } from "lucide-react";
 import { APK_DOWNLOAD_URL, APK_FILENAME, APK_VERSION } from "../constants";
+import { DownloadBadge } from "./DownloadBadge";
 
 const money = (n: number) => "Rp" + n.toLocaleString("id-ID");
+
+const coffeeSparks = [
+  [64, 84, 4.6, -1.2],
+  [118, 56, 5.4, -3.1],
+  [176, 122, 4.2, -0.6],
+  [238, 68, 5.8, -2.4],
+  [292, 148, 4.8, -4.2],
+  [342, 94, 4.4, -1.8],
+  [398, 132, 5.2, -3.6],
+  [452, 62, 4.6, -0.2],
+  [96, 156, 5, -2.8],
+  [424, 168, 4.2, -4.6],
+] as const;
 
 export function SpendingStory() {
   const [price, setPrice] = useState(20000);
@@ -23,6 +36,84 @@ export function SpendingStory() {
     const paid = Math.floor(i / 7) * days + Math.min((i % 7) + 1, days);
     return `L${x} ${y(paid * price)}`;
   }).join(" ");
+  const line = `M10 194 ${curve}`;
+  const track = useRef<SVGPathElement>(null);
+  const phase = useRef(0);
+
+  useLayoutEffect(() => {
+    const path = track.current;
+    const chart = path?.ownerSVGElement;
+    if (!path || !chart) return;
+    const comets = Array.from(
+      chart.querySelectorAll<SVGCircleElement>("[data-comet]"),
+    );
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    let length = path.getTotalLength();
+    let frame = 0;
+    let previous = 0;
+    let visible = true;
+
+    const hide = () =>
+      comets.forEach((comet) => comet.setAttribute("opacity", "0"));
+
+    const step = (now: number) => {
+      frame = 0;
+      if (preference.matches || !visible || !length) return;
+      const gap = previous ? Math.min(now - previous, 64) : 16;
+      previous = now;
+      phase.current = (phase.current + gap / 5200) % 1;
+      for (const comet of comets) {
+        const lag = Number(comet.dataset.lag ?? 0);
+        let t = phase.current - lag;
+        if (t < 0) t += 1;
+        const point = path.getPointAtLength(length * t);
+        comet.setAttribute("cx", String(point.x));
+        comet.setAttribute("cy", String(point.y));
+        const fade = Math.min(1, t / 0.06, (1 - t) / 0.1);
+        const strength = Number(comet.dataset.opacity ?? 1);
+        comet.setAttribute("opacity", String(Math.max(0, fade) * strength));
+      }
+      frame = requestAnimationFrame(step);
+    };
+
+    const start = () => {
+      if (!frame && !preference.matches) frame = requestAnimationFrame(step);
+    };
+    const pause = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previous = 0;
+    };
+    const motionChanged = () => {
+      if (preference.matches) {
+        pause();
+        hide();
+      } else {
+        start();
+      }
+    };
+
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else pause();
+      },
+      { rootMargin: "120px" },
+    );
+
+    watcher.observe(chart);
+    preference.addEventListener("change", motionChanged);
+    if (preference.matches) hide();
+    else start();
+
+    return () => {
+      pause();
+      watcher.disconnect();
+      preference.removeEventListener("change", motionChanged);
+    };
+  }, [line]);
+
   return (
     <section aria-labelledby="spending-title" className="story spending">
       <div className="story-grid">
@@ -68,7 +159,9 @@ export function SpendingStory() {
         <div className="coffee-chart" data-draw>
           <Coffee aria-hidden="true" size={36} />
           <p>Total dalam 4 minggu</p>
-          <output aria-live="polite">{money(total)}</output>
+          <output key={total} aria-live="polite">
+            {money(total)}
+          </output>
           <p>
             {4 * days} gelas × {money(price)}
           </p>
@@ -78,42 +171,150 @@ export function SpendingStory() {
                 <stop stopColor="#60f4c1" stopOpacity=".4" />
                 <stop offset="1" stopColor="#60f4c1" stopOpacity=".01" />
               </linearGradient>
+              <linearGradient id="coffee-sweep" x1="0" x2="1" y1="0" y2="0">
+                <stop stopColor="#8bffd4" stopOpacity="0" />
+                <stop offset=".5" stopColor="#8bffd4" stopOpacity=".2" />
+                <stop offset="1" stopColor="#8bffd4" stopOpacity="0" />
+              </linearGradient>
             </defs>
+            <path ref={track} d={line} className="coffee-track" />
+            <rect
+              className="coffee-sweep"
+              x="-60"
+              y="0"
+              width="52"
+              height="210"
+              fill="url(#coffee-sweep)"
+            />
             {[20, 78, 136, 194].map((pos) => (
               <path
                 key={pos}
+                className="coffee-grid"
                 d={`M10 ${pos}H486`}
                 stroke="#ffffff35"
                 strokeDasharray="4 6"
               />
             ))}
+            <g className="coffee-sparks">
+              {coffeeSparks.map(([cx, cy, duration, delay], i) => (
+                <circle
+                  key={i}
+                  className="coffee-spark"
+                  cx={cx}
+                  cy={cy}
+                  r={i % 3 === 0 ? 2.2 : 1.4}
+                  fill={i % 2 ? "#d9ffe8" : "#8ff5cd"}
+                  style={
+                    {
+                      "--spark-duration": `${duration}s`,
+                      "--spark-delay": `${delay}s`,
+                    } as React.CSSProperties
+                  }
+                />
+              ))}
+            </g>
+            <g className="coffee-beans">
+              <g transform="translate(78 46) rotate(-28)">
+                <g className="coffee-bean">
+                  <ellipse rx="5" ry="7" stroke="#7de3b8" strokeOpacity=".55" />
+                  <path
+                    d="M0 -5C-2 -1 -2 2 0 5"
+                    stroke="#7de3b8"
+                    strokeOpacity=".55"
+                  />
+                </g>
+              </g>
+              <g transform="translate(438 148) rotate(22)">
+                <g className="coffee-bean">
+                  <ellipse
+                    rx="4"
+                    ry="5.6"
+                    stroke="#7de3b8"
+                    strokeOpacity=".4"
+                  />
+                  <path
+                    d="M0 -4C-1.6 -.8 -1.6 1.6 0 4"
+                    stroke="#7de3b8"
+                    strokeOpacity=".4"
+                  />
+                </g>
+              </g>
+            </g>
             <path
-              d={`M10 194 ${curve}V194Z`}
+              d={`${line}V194Z`}
               fill="url(#coffee-fill)"
+              className="coffee-area"
               style={{ opacity: "var(--draw,1)" }}
             />
             <path
-              d={`M10 194 ${curve}`}
-              className="draw-path"
+              d={line}
+              className="draw-path coffee-line"
               stroke="#78f6ca"
               strokeWidth="5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
+            <path d={line} className="coffee-streak" />
             {[1, 2, 3, 4].map((i) => (
-              <circle
+              <g
                 key={i}
-                cx={10 + 119 * i}
-                cy={y(i * days * price)}
-                r={i === 4 ? 9 : 6}
-                stroke="#0f2e28"
-                strokeWidth="3"
-                fill="#e0fb94"
-                style={{
-                  opacity: `clamp(0,calc((var(--draw,1) - ${i * 0.25 - 0.08}) * 14),1)`,
-                }}
-              />
+                className="coffee-node"
+                style={
+                  {
+                    opacity: `clamp(0,calc((var(--draw,1) - ${i * 0.25 - 0.08}) * 14),1)`,
+                    "--node-delay": `${i * 0.62}s`,
+                  } as React.CSSProperties
+                }
+              >
+                <circle
+                  className="coffee-node-ring"
+                  cx={10 + 119 * i}
+                  cy={y(i * days * price)}
+                  r={i === 4 ? 15 : 11}
+                />
+                <circle
+                  className="coffee-node-ring coffee-node-ring-late"
+                  cx={10 + 119 * i}
+                  cy={y(i * days * price)}
+                  r={i === 4 ? 15 : 11}
+                />
+                <circle
+                  className="coffee-node-dot"
+                  cx={10 + 119 * i}
+                  cy={y(i * days * price)}
+                  r={i === 4 ? 9 : 6}
+                  stroke="#0f2e28"
+                  strokeWidth="3"
+                  fill="#e0fb94"
+                />
+              </g>
             ))}
+            <g className="coffee-comets">
+              <circle
+                data-comet
+                data-lag="0"
+                data-opacity="1"
+                r="4.5"
+                className="coffee-comet-head"
+                opacity="0"
+              />
+              <circle
+                data-comet
+                data-lag="0.014"
+                data-opacity=".6"
+                r="6.5"
+                className="coffee-comet-tail"
+                opacity="0"
+              />
+              <circle
+                data-comet
+                data-lag="0.03"
+                data-opacity=".3"
+                r="3.5"
+                className="coffee-comet-tail"
+                opacity="0"
+              />
+            </g>
           </svg>
           <div className="weeks">
             {[1, 2, 3, 4].map((i) => (
@@ -190,11 +391,11 @@ export function ReceiptStory() {
             Perlu koneksi internet. Foto dikirim ke layanan AI untuk dibaca.
           </p>
           <a
-            className="story-link"
+            className="story-link apk-download"
             href={APK_DOWNLOAD_URL}
             download={APK_FILENAME}
           >
-            <ArrowDownToLine size={18} />
+            <DownloadBadge />
             Unduh APK Android
           </a>
         </div>

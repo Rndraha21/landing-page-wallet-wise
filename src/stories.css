@@ -61,6 +61,9 @@ footer[id] {
   height: 24px;
 }
 .coffee-chart {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border-radius: 30px;
   padding: clamp(22px, 3.8vw, 50px);
   color: white;
@@ -68,9 +71,39 @@ footer[id] {
   box-shadow: 0 24px 50px -28px #133f36a6;
   min-width: 0;
 }
+.coffee-chart::before {
+  content: "";
+  position: absolute;
+  inset: -45% -25%;
+  background: radial-gradient(circle at 68% 28%, #4fe4b72b, transparent 58%);
+  animation: coffee-aura 9s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.coffee-chart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    104deg,
+    transparent 32%,
+    #b6ffe60d 44%,
+    #b6ffe60d 50%,
+    transparent 62%
+  );
+  background-size: 240% 100%;
+  animation: coffee-sheen 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.coffee-chart > * {
+  position: relative;
+  z-index: 1;
+}
 .coffee-chart > svg:first-child {
   float: right;
   color: #99efcd;
+  animation: coffee-float 5.2s ease-in-out infinite;
 }
 .coffee-chart p {
   font-size: 14px;
@@ -94,6 +127,198 @@ footer[id] {
   color: #c4e6dc;
   font-size: clamp(10px, 1.1vw, 13px);
   margin-top: 6px;
+}
+
+/* Living chart: every layer keeps moving on its own loop. */
+.coffee-chart output {
+  transform-origin: left center;
+  animation: coffee-count 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.coffee-track {
+  visibility: hidden;
+  stroke: none;
+}
+.coffee-grid {
+  animation: coffee-grid 2.8s linear infinite;
+}
+.coffee-area {
+  animation: coffee-breathe 6.5s ease-in-out infinite;
+}
+.coffee-line {
+  filter: drop-shadow(0 0 7px #78f6ca4d);
+}
+.coffee-streak {
+  stroke: #f0fff6;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 16 262;
+  animation: coffee-streak 4.8s linear infinite;
+  filter: drop-shadow(0 0 5px #9dffd6);
+}
+.coffee-sweep {
+  animation: coffee-sweep 6.6s linear infinite;
+  mix-blend-mode: screen;
+}
+.coffee-spark {
+  animation: coffee-spark var(--spark-duration, 4.6s) linear
+    var(--spark-delay, 0s) infinite;
+}
+.coffee-bean {
+  animation: coffee-bean 6.4s ease-in-out infinite;
+}
+.coffee-node-ring {
+  fill: none;
+  stroke: #9bfad4;
+  stroke-width: 1.5;
+  opacity: 0;
+  animation: coffee-ring 3.1s ease-out var(--node-delay, 0s) infinite;
+}
+.coffee-node-ring-late {
+  animation-delay: calc(var(--node-delay, 0s) + 1.55s);
+}
+.coffee-node-dot {
+  animation: coffee-dot 3.1s ease-in-out var(--node-delay, 0s) infinite;
+}
+.coffee-comet-head {
+  fill: #f4ffd9;
+  stroke: #0d4b3d;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 6px #b8ffdd);
+}
+.coffee-comet-tail {
+  fill: #8df6cb;
+  filter: drop-shadow(0 0 4px #7cf3c6);
+}
+
+@keyframes coffee-aura {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) translate(-3%, 4%);
+  }
+}
+@keyframes coffee-sheen {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+@keyframes coffee-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(6deg);
+  }
+}
+@keyframes coffee-count {
+  0% {
+    opacity: 0.25;
+    transform: translateY(6px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes coffee-grid {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@keyframes coffee-breathe {
+  0%,
+  100% {
+    fill-opacity: 1;
+  }
+  50% {
+    fill-opacity: 0.62;
+  }
+}
+@keyframes coffee-streak {
+  to {
+    stroke-dashoffset: -278;
+  }
+}
+@keyframes coffee-sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(560px);
+  }
+}
+@keyframes coffee-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px);
+  }
+  22% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, -26px);
+  }
+}
+@keyframes coffee-bean {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0, -9px);
+  }
+}
+@keyframes coffee-ring {
+  0% {
+    opacity: 0.85;
+    stroke-width: 1.5;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    stroke-width: 8;
+  }
+}
+@keyframes coffee-dot {
+  0%,
+  100% {
+    fill-opacity: 1;
+    stroke-width: 3;
+  }
+  50% {
+    fill-opacity: 0.68;
+    stroke-width: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee-chart::before,
+  .coffee-chart::after,
+  .coffee-chart > svg:first-child,
+  .coffee-chart output,
+  .coffee-grid,
+  .coffee-area,
+  .coffee-streak,
+  .coffee-sweep,
+  .coffee-spark,
+  .coffee-bean,
+  .coffee-node-ring,
+  .coffee-node-dot {
+    animation: none;
+  }
+  .coffee-node-ring,
+  .coffee-sweep {
+    opacity: 0;
+  }
 }
 .draw-path {
   stroke-dasharray: var(--trace-length, none);

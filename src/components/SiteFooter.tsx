@@ -1,10 +1,10 @@
-import { ArrowDownToLine } from "lucide-react";
 import {
   APK_DOWNLOAD_URL,
   APK_FILE_SIZE,
   APK_FILENAME,
   APK_VERSION,
 } from "../constants";
+import { DownloadBadge } from "./DownloadBadge";
 
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -36,9 +36,9 @@ export function SiteFooter() {
           <a
             href={APK_DOWNLOAD_URL}
             download={APK_FILENAME}
-            className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="apk-download mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            <ArrowDownToLine aria-hidden="true" className="h-4 w-4" />
+            <DownloadBadge />
             Unduh APK Android
           </a>
           <p className="mt-3 text-xs text-white/70">

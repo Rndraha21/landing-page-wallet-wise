@@ -1,4 +1,4 @@
-import { ArrowDownToLine, Smartphone } from "lucide-react";
+import { Smartphone } from "lucide-react";
 import { useState } from "react";
 import {
   APK_DOWNLOAD_URL,
@@ -6,6 +6,7 @@ import {
   APK_FILENAME,
   APK_VERSION,
 } from "../constants";
+import { DownloadBadge } from "./DownloadBadge";
 import { InteractivePhone } from "./InteractivePhone";
 
 export function HeroSection() {
@@ -35,9 +36,9 @@ export function HeroSection() {
             <a
               href={APK_DOWNLOAD_URL}
               download={APK_FILENAME}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="apk-download inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <ArrowDownToLine aria-hidden="true" className="h-4 w-4" />
+              <DownloadBadge />
               Unduh APK
             </a>
             <button

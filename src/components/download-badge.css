@@ -1,0 +1,181 @@
+.apk-download {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  animation: apk-glow 3.4s ease-in-out infinite;
+}
+
+.apk-download::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.42) 47%,
+    rgba(255, 255, 255, 0.16) 53%,
+    transparent 66%
+  );
+  transform: translateX(-150%) skewX(-14deg);
+  animation: apk-shimmer 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.apk-download > * {
+  position: relative;
+  z-index: 1;
+}
+
+.apk-glyph {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+  overflow: visible;
+}
+
+.apk-glyph .apk-orbit {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: apk-spin 6s linear infinite;
+}
+
+.apk-glyph .apk-ring {
+  fill: none;
+  opacity: 0;
+  animation: apk-halo 2.8s ease-out infinite;
+}
+
+.apk-glyph .apk-ring-late {
+  animation-delay: 1.4s;
+}
+
+.apk-glyph .apk-arrow {
+  animation: apk-bob 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.apk-glyph .apk-drop {
+  animation: apk-drop 2.3s ease-in infinite;
+}
+
+.apk-glyph .apk-drop-late {
+  animation-delay: 1.15s;
+}
+
+.apk-glyph .apk-tray {
+  animation: apk-tray 1.3s linear infinite;
+  opacity: 0.75;
+}
+
+.apk-glyph .apk-spark {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: apk-spark 2.6s ease-in-out infinite;
+}
+
+@keyframes apk-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 #54d5b44d,
+      0 12px 26px -16px #54d5b480;
+  }
+  55% {
+    box-shadow:
+      0 0 0 7px #54d5b400,
+      0 16px 32px -12px #54d5b499;
+  }
+}
+
+@keyframes apk-shimmer {
+  0%,
+  52% {
+    transform: translateX(-150%) skewX(-14deg);
+  }
+  100% {
+    transform: translateX(170%) skewX(-14deg);
+  }
+}
+
+@keyframes apk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes apk-halo {
+  0% {
+    opacity: 0.55;
+    stroke-width: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    stroke-width: 6;
+  }
+}
+
+@keyframes apk-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(2.2px);
+  }
+  70% {
+    transform: translateY(0.6px);
+  }
+}
+
+@keyframes apk-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+
+@keyframes apk-tray {
+  to {
+    stroke-dashoffset: -12.8;
+  }
+}
+
+@keyframes apk-spark {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1) rotate(18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apk-download,
+  .apk-download::before,
+  .apk-glyph .apk-orbit,
+  .apk-glyph .apk-ring,
+  .apk-glyph .apk-arrow,
+  .apk-glyph .apk-drop,
+  .apk-glyph .apk-tray,
+  .apk-glyph .apk-spark {
+    animation: none;
+  }
+  .apk-download::before,
+  .apk-glyph .apk-ring {
+    opacity: 0;
+  }
+}
