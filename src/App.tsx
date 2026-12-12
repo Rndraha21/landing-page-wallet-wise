@@ -4,6 +4,7 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { TeamSection } from "./components/TeamSection";
 import { WorkflowSection } from "./components/WorkflowSection";
+import { PageTrail } from "./components/PageTrail";
 import {
   SpendingStory,
   ReceiptStory,
@@ -17,7 +18,8 @@ export default function App() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="relative">
+        <PageTrail />
         <HeroSection />
         <SpendingStory />
         <FeaturesSection />

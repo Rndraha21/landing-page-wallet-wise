@@ -1,0 +1,57 @@
+.feature-card {
+  --feature-ink: #00846f;
+}
+
+.feature-card:nth-child(3n + 2) {
+  --feature-ink: #357b89;
+}
+
+.feature-card:nth-child(3n) {
+  --feature-ink: #9a6027;
+}
+
+.feature-card-art {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.feature-drawing {
+  width: min(46%, 120px);
+  height: 64px;
+  color: var(--feature-ink);
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, currentColor 14%, transparent),
+    transparent 71%
+  );
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .feature-card .feature-icon,
+  .feature-card .feature-drawing {
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .feature-card:hover .feature-icon {
+    transform: translateY(-3px) rotate(-7deg);
+  }
+
+  .feature-card:hover .feature-drawing {
+    transform: translateY(-3px) scale(1.06);
+  }
+
+  .feature-card:hover .draw-path {
+    animation: trace-feature 0.65s ease-out both;
+  }
+}
+
+@keyframes trace-feature {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

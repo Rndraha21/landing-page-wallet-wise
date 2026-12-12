@@ -1,16 +1,56 @@
-import { MessageCircle } from "lucide-react";
+import { useState, type PointerEvent } from "react";
+import { Braces, Database, MessageCircle, PenTool, Plus } from "lucide-react";
+import "./team.css";
 
 const developers = [
-  { name: "Robin Ndraha", image: "robin.png", role: "Full Stack Developer" },
-  { name: "Sofia Khoirunnisa", image: "sofia.png", role: "UI/UX Designer" },
-  { name: "Habiburrahman", image: "habib.png", role: "Backend Developer" },
+  {
+    name: "Robin Ndraha",
+    image: "robin.png",
+    role: "Full Stack Developer",
+    icon: Braces,
+    detail:
+      "Menghubungkan tampilan aplikasi dengan logika di balik setiap transaksi.",
+  },
+  {
+    name: "Sofia Khoirunnisa",
+    image: "sofia.png",
+    role: "UI/UX Designer",
+    icon: PenTool,
+    detail: "Merancang alur dan tampilan agar catatan keuangan mudah dibaca.",
+  },
+  {
+    name: "Habiburrahman",
+    image: "habib.png",
+    role: "Backend Developer",
+    icon: Database,
+    detail: "Menangani pengolahan data dan layanan di balik aplikasi.",
+  },
 ];
+
+function followPointer(event: PointerEvent<HTMLElement>) {
+  if (
+    event.pointerType !== "mouse" ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty(
+    "--x",
+    String((event.clientX - rect.left) / rect.width - 0.5),
+  );
+  card.style.setProperty(
+    "--y",
+    String((event.clientY - rect.top) / rect.height - 0.5),
+  );
+}
 
 const whatsappUrl = `https://wa.me/6281292749434?text=${encodeURIComponent(
   "Halo tim Wallet Wise! Saya ingin bertanya tentang aplikasi Wallet Wise.",
 )}`;
 
 export function TeamSection() {
+  const [selected, setSelected] = useState<string | null>(null);
   return (
     <section
       id="tim"
@@ -33,20 +73,67 @@ export function TeamSection() {
         </p>
       </div>
 
-      <div className="mx-auto mt-9 grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {developers.map(({ name, image, role }) => (
+      <div className="portraits">
+        {developers.map(({ name, image, role, icon: Icon, detail }, i) => (
           <article
             key={name}
-            className="overflow-hidden rounded-2xl border border-border bg-surface shadow-card"
+            className="portrait"
+            data-draw
+            onPointerMove={followPointer}
+            onPointerLeave={(e) => {
+              e.currentTarget.style.removeProperty("--x");
+              e.currentTarget.style.removeProperty("--y");
+            }}
           >
-            <img
-              src={`${import.meta.env.BASE_URL}${image}`}
-              alt={`${name}, anggota tim pengembang Wallet Wise`}
-              className="aspect-4/5 w-full object-cover"
-            />
-            <div className="p-4 text-center sm:p-5">
-              <h3 className="text-base font-bold text-neutral-dark">{name}</h3>
-              <p className="mt-1 text-sm text-neutral-muted">{role}</p>
+            <div className="portrait-face">
+              <svg
+                className="portrait-lines"
+                viewBox="0 0 320 420"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  className="draw-path"
+                  pathLength="1"
+                  d={
+                    [
+                      "M-16 252C39 34 304 -39 287 133S-72 354 28 153C84 42 263 43 340 183",
+                      "M-12 212C135 12 358 14 271 150S-57 333 35 146C116 -4 259 82 344 252",
+                      "M-18 168C68 -10 306 69 289 199S-24 233 43 117C121 -18 346 121 322 295",
+                    ][i]
+                  }
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <img
+                src={`${import.meta.env.BASE_URL}${image}`}
+                loading="lazy"
+                decoding="async"
+                alt={name}
+              />
+              <Icon className="portrait-icon" size={31} aria-hidden="true" />
+              <div className="portrait-info">
+                <h3>{name}</h3>
+                <p>{role}</p>
+                <div
+                  className="portrait-detail"
+                  id={`role-${i}`}
+                  aria-hidden={selected !== name}
+                >
+                  <p>{detail}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label={`Peran ${name}`}
+                aria-expanded={selected === name}
+                aria-controls={`role-${i}`}
+                onClick={() => setSelected(selected === name ? null : name)}
+              >
+                <Plus size={19} aria-hidden="true" />
+              </button>
             </div>
           </article>
         ))}

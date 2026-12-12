@@ -1,0 +1,43 @@
+.page-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-trail-guide {
+  stroke: #508b82;
+  stroke-width: 1.25;
+  stroke-dasharray: 0.00024 0.0015;
+  opacity: 0.45;
+}
+
+.page-trail-glow {
+  stroke: #2ccba736;
+  stroke-width: 7;
+}
+.page-trail-line {
+  stroke: url(#page-trail-gradient);
+  stroke-width: 2.25;
+}
+.page-trail-tip {
+  fill: #e7ffab;
+  stroke: #157f70;
+  stroke-width: 1.5;
+}
+
+@media (max-width: 639px) {
+  .page-trail-glow {
+    stroke-width: 4;
+  }
+  .page-trail-line {
+    stroke-width: 1.6;
+  }
+  .page-trail-tip {
+    r: 3;
+  }
+}

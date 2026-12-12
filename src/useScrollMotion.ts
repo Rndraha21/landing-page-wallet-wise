@@ -23,19 +23,17 @@ export function useScrollMotion() {
     function draw() {
       frame = 0;
       const height = window.innerHeight;
-      const values = drawings.map((el) => {
-        const box = el.getBoundingClientRect();
-        return Math.max(
-          0,
-          Math.min(
-            1,
-            (height * 0.96 - box.top) / (height * 0.3 + box.height * 0.55),
-          ),
-        );
+      const values = drawings.map((element) => {
+        const box = element.getBoundingClientRect();
+        const distance = height * 0.3 + box.height * 0.55;
+        return Math.max(0, Math.min(1, (height * 0.96 - box.top) / distance));
       });
-      drawings.forEach((el, i) =>
-        el.style.setProperty("--draw", String(values[i])),
-      );
+      drawings.forEach((element, i) => {
+        const progress = values[i];
+        if (element.style.getPropertyValue("--draw") === String(progress))
+          return;
+        element.style.setProperty("--draw", String(progress));
+      });
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(draw);
@@ -47,7 +45,7 @@ export function useScrollMotion() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       blocks.forEach((el) => el.classList.remove("reveal", "in-view"));
-      drawings.forEach((el) => el.style.removeProperty("--draw"));
+      drawings.forEach((element) => element.style.removeProperty("--draw"));
     }
     function start() {
       stop();

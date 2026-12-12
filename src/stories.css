@@ -342,14 +342,4 @@ footer[id] {
   article.reveal:nth-child(3n) {
     transition-delay: 140ms;
   }
-  #fitur article:hover svg {
-    transform: rotate(-8deg) scale(1.18);
-  }
-  #fitur article svg,
-  #tim article img {
-    transition: transform 0.42s;
-  }
-  #tim article:hover img {
-    transform: scale(1.025);
-  }
 }
