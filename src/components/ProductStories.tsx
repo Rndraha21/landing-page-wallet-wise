@@ -95,7 +95,6 @@ export function SpendingStory() {
             <path
               d={`M10 194 ${curve}`}
               className="draw-path"
-              pathLength="1"
               stroke="#78f6ca"
               strokeWidth="5"
               strokeLinecap="round"
@@ -111,7 +110,7 @@ export function SpendingStory() {
                 strokeWidth="3"
                 fill="#e0fb94"
                 style={{
-                  opacity: `clamp(0,(var(--draw,1) - ${i * 0.25 - 0.08}) * 14,1)`,
+                  opacity: `clamp(0,calc((var(--draw,1) - ${i * 0.25 - 0.08}) * 14),1)`,
                 }}
               />
             ))}
@@ -144,7 +143,6 @@ export function ReceiptStory() {
           <svg viewBox="0 0 500 440" fill="none" className="receipt-orbit">
             <path
               className="draw-path"
-              pathLength="1"
               d="M40 126 C205 -26 551 58 445 200 C344 333 13 423 28 267 C42 130 524 58 475 287 Q448 367 259 414"
               stroke="#69deb7"
               strokeWidth="2.5"

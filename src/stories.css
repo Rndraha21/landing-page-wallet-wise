@@ -96,8 +96,8 @@ footer[id] {
   margin-top: 6px;
 }
 .draw-path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--draw, 1));
+  stroke-dasharray: var(--trace-length, none);
+  stroke-dashoffset: var(--trace-offset, 0);
 }
 .receipt-story {
   color: white;

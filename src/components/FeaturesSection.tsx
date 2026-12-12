@@ -109,7 +109,6 @@ export function FeaturesSection() {
                 />
                 <path
                   d={trace}
-                  pathLength="1"
                   className="draw-path"
                   stroke="currentColor"
                   strokeWidth="2.5"

@@ -12,7 +12,7 @@
 .page-trail-guide {
   stroke: #508b82;
   stroke-width: 1.25;
-  stroke-dasharray: 0.00024 0.0015;
+  stroke-dasharray: 1.5 8;
   opacity: 0.45;
 }
 

@@ -63,7 +63,6 @@ export function WorkflowSection() {
           />
           <path
             className="draw-path"
-            pathLength="1"
             d="M150 43 C255 -37 333 104 450 43 S650 7 750 43"
             stroke="#00846f"
             strokeWidth="3"

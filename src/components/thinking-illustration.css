@@ -12,10 +12,12 @@
   animation: faq-breathe 4.8s ease-in-out infinite;
 }
 .faq-head {
+  transform-box: view-box;
   transform-origin: 187px 146px;
   animation: faq-ponder 6s ease-in-out infinite;
 }
 .faq-hand {
+  transform-box: view-box;
   transform-origin: 247px 212px;
   animation: faq-ponder 6s -0.55s ease-in-out infinite reverse;
 }
@@ -41,23 +43,23 @@
 }
 @keyframes faq-breathe {
   50% {
-    translate: 0 -3px;
+    transform: translateY(-3px);
   }
 }
 @keyframes faq-ponder {
   0%,
   100% {
-    rotate: -3deg;
+    transform: rotate(-3deg);
   }
   40%,
   60% {
-    rotate: 7deg;
+    transform: rotate(7deg);
   }
 }
 @keyframes faq-brow {
   36%,
   58% {
-    translate: 0 -3px;
+    transform: translateY(-3px);
   }
 }
 @keyframes faq-blink {
@@ -65,15 +67,15 @@
   42%,
   48%,
   100% {
-    scale: 1 1;
+    transform: scaleY(1);
   }
   45% {
-    scale: 1 0.07;
+    transform: scaleY(0.07);
   }
 }
 @keyframes faq-float {
   50% {
-    translate: 0 -9px;
+    transform: translateY(-9px);
   }
 }
 @keyframes faq-shimmer {

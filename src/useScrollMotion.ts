@@ -5,7 +5,16 @@ export function useScrollMotion() {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const drawings = Array.from(
       document.querySelectorAll<HTMLElement>("[data-draw]"),
-    );
+    ).map((element) => ({
+      element,
+      paths: Array.from(
+        element.querySelectorAll<SVGPathElement>(".draw-path"),
+        (path) => ({
+          path,
+          length: path.getTotalLength(),
+        }),
+      ),
+    }));
     const blocks = document.querySelectorAll<HTMLElement>(
       "main section:not(#beranda,.story) > div:first-child, main article, .story-copy, .question-list, footer > div",
     );
@@ -22,17 +31,28 @@ export function useScrollMotion() {
     );
     function draw() {
       frame = 0;
-      const height = window.innerHeight;
-      const values = drawings.map((element) => {
+      const viewport = window.visualViewport;
+      const height = viewport?.height ?? window.innerHeight;
+      const top = viewport?.offsetTop ?? 0;
+      const values = drawings.map(({ element }) => {
         const box = element.getBoundingClientRect();
         const distance = height * 0.3 + box.height * 0.55;
-        return Math.max(0, Math.min(1, (height * 0.96 - box.top) / distance));
+        return Math.max(
+          0,
+          Math.min(1, (top + height * 0.96 - box.top) / distance),
+        );
       });
-      drawings.forEach((element, i) => {
+      drawings.forEach(({ element, paths }, i) => {
         const progress = values[i];
         if (element.style.getPropertyValue("--draw") === String(progress))
           return;
         element.style.setProperty("--draw", String(progress));
+        for (const { path, length } of paths) {
+          path.style.setProperty(
+            "--trace-offset",
+            String(length * (1 - progress)),
+          );
+        }
       });
     }
     function schedule() {
@@ -44,12 +64,25 @@ export function useScrollMotion() {
       reveal.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("scroll", schedule);
       blocks.forEach((el) => el.classList.remove("reveal", "in-view"));
-      drawings.forEach((element) => element.style.removeProperty("--draw"));
+      drawings.forEach(({ element, paths }) => {
+        element.style.removeProperty("--draw");
+        paths.forEach(({ path }) => {
+          path.style.removeProperty("--trace-length");
+          path.style.removeProperty("--trace-offset");
+        });
+      });
     }
     function start() {
       stop();
       if (preference.matches) return;
+      drawings.forEach(({ paths }) =>
+        paths.forEach(({ path, length }) => {
+          path.style.setProperty("--trace-length", String(length));
+        }),
+      );
       blocks.forEach((el) => {
         if (el.getBoundingClientRect().top >= innerHeight) {
           el.classList.add("reveal");
@@ -59,6 +92,10 @@ export function useScrollMotion() {
       draw();
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
+      window.visualViewport?.addEventListener("resize", schedule);
+      window.visualViewport?.addEventListener("scroll", schedule, {
+        passive: true,
+      });
     }
     start();
     preference.addEventListener("change", start);

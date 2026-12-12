@@ -94,7 +94,6 @@ export function TeamSection() {
               >
                 <path
                   className="draw-path"
-                  pathLength="1"
                   d={
                     [
                       "M-16 252C39 34 304 -39 287 133S-72 354 28 153C84 42 263 43 340 183",

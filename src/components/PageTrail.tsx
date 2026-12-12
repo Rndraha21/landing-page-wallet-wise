@@ -20,16 +20,22 @@ export function PageTrail() {
       frame = 0;
       if (!length || preference.matches) return;
       const bounds = main.getBoundingClientRect();
-      const viewport = window.innerHeight;
+      const visualViewport = window.visualViewport;
+      const viewport = visualViewport?.height ?? window.innerHeight;
+      const top = visualViewport?.offsetTop ?? 0;
       const progress = Math.max(
         0,
         Math.min(
           1,
-          (viewport * 0.7 - bounds.top) / Math.max(1, bounds.height - 21),
+          (top + viewport * 0.7 - bounds.top) / Math.max(1, bounds.height - 21),
         ),
       );
       const point = path.getPointAtLength(length * progress);
-      canvas.style.setProperty("--draw", String(progress));
+      canvas.style.setProperty("--trace-length", String(length));
+      canvas.style.setProperty(
+        "--trace-offset",
+        String(length * (1 - progress)),
+      );
       head.setAttribute("cx", String(point.x));
       head.setAttribute("cy", String(point.y));
       head.setAttribute(
@@ -57,15 +63,15 @@ export function PageTrail() {
           Q${x - spread} ${y - 8} ${x} ${y} L${x + spread * 0.65} ${y + 10} ${x} ${y + 20}
           C${x - spread} ${y + 35} ${x} ${y + 42} ${x} ${y + 68}`;
       });
-      path.setAttribute(
-        "d",
-        [
-          `M${x - run} 19 H${x - 37} Q${x} 19 ${x} 72`,
-          ...bends,
-          `V${height - 65} Q${x} ${height - 23} ${x - 38} ${height - 23}
+      const geometry = [
+        `M${x - run} 19 H${x - 37} Q${x} 19 ${x} 72`,
+        ...bends,
+        `V${height - 65} Q${x} ${height - 23} ${x - 38} ${height - 23}
          H${x - run * 0.56} l-12 -9 -11 15 -10 -6 H${x - run - 25}`,
-        ].join(" "),
-      );
+      ].join(" ");
+      canvas
+        .querySelectorAll("path")
+        .forEach((line) => line.setAttribute("d", geometry));
       canvas.setAttribute("viewBox", `0 0 ${width} ${height}`);
       length = path.getTotalLength();
       schedule();
@@ -73,7 +79,8 @@ export function PageTrail() {
 
     function motionChanged() {
       if (preference.matches) {
-        canvas.style.removeProperty("--draw");
+        canvas.style.removeProperty("--trace-length");
+        canvas.style.removeProperty("--trace-offset");
         head.setAttribute("opacity", "0");
       } else {
         schedule();
@@ -84,12 +91,18 @@ export function PageTrail() {
     resize.observe(main);
     sections.forEach((section) => resize.observe(section));
     window.addEventListener("scroll", schedule, { passive: true });
+    window.visualViewport?.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("scroll", schedule, {
+      passive: true,
+    });
     preference.addEventListener("change", motionChanged);
     layout();
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
       window.removeEventListener("scroll", schedule);
+      window.visualViewport?.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("scroll", schedule);
       preference.removeEventListener("change", motionChanged);
     };
   }, []);
@@ -97,7 +110,6 @@ export function PageTrail() {
   return (
     <svg ref={svg} className="page-trail" fill="none" aria-hidden="true">
       <defs>
-        <path id="page-trail-route" ref={route} pathLength="1" />
         <linearGradient id="page-trail-gradient" x2="0" y2="1">
           <stop stopColor="#89f8d2" />
           <stop offset=".26" stopColor="#008d77" />
@@ -107,9 +119,9 @@ export function PageTrail() {
           <stop offset="1" stopColor="#357b89" />
         </linearGradient>
       </defs>
-      <use href="#page-trail-route" className="page-trail-guide" />
-      <use href="#page-trail-route" className="page-trail-glow draw-path" />
-      <use href="#page-trail-route" className="page-trail-line draw-path" />
+      <path className="page-trail-guide" />
+      <path className="page-trail-glow draw-path" />
+      <path className="page-trail-line draw-path" ref={route} />
       <circle ref={tip} r="4" opacity="0" className="page-trail-tip" />
     </svg>
   );
