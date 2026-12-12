@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 
 const apkFileSizeBytes = statSync(
   fileURLToPath(
-    new URL("./public/download/wallet-wise-v2.0.4.apk", import.meta.url),
+    new URL("./public/download/wallet-wise-v2.0.5.apk", import.meta.url),
   ),
 ).size;
 
