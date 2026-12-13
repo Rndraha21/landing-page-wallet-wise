@@ -23,7 +23,7 @@ export function seed() {
   };
   const put = (key: string, value: unknown) =>
     storage.setItem("walletwise_" + key, JSON.stringify(value));
-  const profile = { name: "Robin", avatar: "../robin.png" };
+  const profile = { name: "Kamu", avatar: "../default-avatar.avif" };
   put("profile_dev", profile);
   put("profile", profile);
   put("onboarding_done", true);
