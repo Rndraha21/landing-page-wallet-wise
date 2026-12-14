@@ -167,7 +167,8 @@ a {
   opacity: 1;
 }
 
-.site-dock > :not(.site-dock-progress) {
+.site-dock > .site-brand,
+.site-dock > .site-dock-actions {
   position: relative;
   z-index: 1;
 }
@@ -257,11 +258,14 @@ html.dark .site-header[data-scrolled] .site-dock {
 }
 
 .site-dock-links {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
   align-items: center;
   gap: 2px;
-  margin: 0 auto;
   padding: 3px;
+  transform: translate(-50%, -50%);
 }
 
 .site-dock-pill {
