@@ -15,7 +15,7 @@ export function HeroSection() {
     <section
       id="beranda"
       aria-labelledby="hero-title"
-      className="hero-surface px-5 pb-8 pt-8 sm:px-8 sm:pt-12 lg:py-12"
+      className="hero-surface px-5 pb-8 pt-28 sm:px-8 sm:pt-32 sm:pb-10 lg:pb-12"
     >
       <div className="mx-auto grid w-full max-w-7xl items-center gap-8 min-[850px]:grid-cols-[1.04fr_0.96fr] lg:gap-4">
         <div className="max-w-2xl py-3 lg:py-8">

@@ -1,6 +1,6 @@
 section[id],
 footer[id] {
-  scroll-margin-top: 65px;
+  scroll-margin-top: 92px;
 }
 .story {
   padding: clamp(60px, 7vw, 104px) 0;

@@ -21,7 +21,7 @@ export function ThemeToggle() {
           y: keyboard ? box.top + box.height / 2 : event.clientY,
         });
       }}
-      className="theme-toggle relative grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full border border-border bg-surface-soft text-neutral-dark transition-colors hover:border-primary/70 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-9 sm:w-9"
+      className="theme-toggle relative grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-border bg-transparent text-neutral-dark transition-colors hover:border-primary/70 hover:bg-primary/10 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <Sun aria-hidden="true" className="theme-toggle-sun h-[18px] w-[18px]" />
       <Moon aria-hidden="true" className="theme-toggle-moon h-[18px] w-[18px]" />
