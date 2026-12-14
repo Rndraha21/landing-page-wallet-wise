@@ -24,8 +24,10 @@ export function SiteHeader() {
   const links = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [active, setActive] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [navTarget, setNavTarget] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [measureTick, setMeasureTick] = useState(0);
+  const currentSection = navTarget ?? active;
 
   // Let the active pill follow the section crossing the middle of the viewport.
   useEffect(() => {
@@ -59,8 +61,21 @@ export function SiteHeader() {
     };
   }, []);
 
+  // Keep the clicked section targeted while the page smooth-scrolls to it, so
+  // the pill cannot snap back to the section that is still leaving the view.
+  useEffect(() => {
+    if (!navTarget) return;
+    if (active === navTarget) {
+      setNavTarget(null);
+      return;
+    }
+    const settle = window.setTimeout(() => setNavTarget(null), 1500);
+    return () => window.clearTimeout(settle);
+  }, [active, navTarget]);
+
   useLayoutEffect(() => {
-    const target = links.current[hovered ?? active ?? ""];
+    // A clicked destination wins over hover until the scroll settles there.
+    const target = links.current[navTarget ?? hovered ?? active ?? ""];
     const element = pill.current;
     if (!element) return;
     if (!target) {
@@ -70,7 +85,7 @@ export function SiteHeader() {
     element.style.opacity = "1";
     element.style.width = `${target.offsetWidth}px`;
     element.style.transform = `translateX(${target.offsetLeft}px)`;
-  }, [active, hovered, measureTick]);
+  }, [active, hovered, measureTick, navTarget]);
 
   // Re-measure when the font loads or the dock changes size.
   useEffect(() => {
@@ -211,7 +226,8 @@ export function SiteHeader() {
                   links.current[item.href] = node;
                 }}
                 href={item.href}
-                aria-current={active === item.href ? "location" : undefined}
+                aria-current={currentSection === item.href ? "location" : undefined}
+                onClick={() => setNavTarget(item.href)}
                 onPointerEnter={() => setHovered(item.href)}
                 onPointerLeave={() => setHovered(null)}
                 onFocus={() => setHovered(item.href)}
