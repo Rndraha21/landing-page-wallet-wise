@@ -10,6 +10,18 @@
   --feature-ink: #9a6027;
 }
 
+html.dark .feature-card {
+  --feature-ink: #54e0c0;
+}
+
+html.dark .feature-card:nth-child(3n + 2) {
+  --feature-ink: #7cc7d8;
+}
+
+html.dark .feature-card:nth-child(3n) {
+  --feature-ink: #f0b064;
+}
+
 .feature-card-art {
   display: flex;
   align-items: flex-start;

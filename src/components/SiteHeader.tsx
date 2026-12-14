@@ -1,3 +1,5 @@
+import { ThemeToggle } from "./ThemeToggle";
+
 const navigation = [
   { label: "Fitur", href: "#fitur" },
   { label: "Cara kerja", href: "#alur" },
@@ -7,7 +9,7 @@ const navigation = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-surface">
+    <header className="site-header sticky top-0 z-50 w-full border-b border-border">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-8">
         <a
           href="#beranda"
@@ -16,10 +18,10 @@ export function SiteHeader() {
           <img src="icon.png" alt="icon" className="h-6 w-6" />
           Wallet Wise
         </a>
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
           <nav
             aria-label="Navigasi utama"
-            className="flex items-center gap-2 sm:gap-6"
+            className="flex items-center gap-1.5 sm:gap-6"
           >
             {navigation.map((item) => (
               <a
@@ -31,6 +33,7 @@ export function SiteHeader() {
               </a>
             ))}
           </nav>
+          <ThemeToggle />
         </div>
       </div>
     </header>

@@ -8,6 +8,28 @@
       content="Wallet Wise membantu mengatur budget bulanan, mencatat transaksi, memantau dompet, dan mengelola utang."
     />
     <meta name="theme-color" content="#dfeeea" />
+    <script>
+      // Terapkan tema sebelum paint pertama agar tidak ada kilatan terang.
+      (function () {
+        try {
+          var stored = localStorage.getItem("walletwise-landing-theme");
+          var theme =
+            stored === "dark" || stored === "light"
+              ? stored
+              : matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          var root = document.documentElement;
+          root.classList.toggle("dark", theme === "dark");
+          root.dataset.theme = theme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", theme === "dark" ? "#06110f" : "#dfeeea");
+        } catch (error) {
+          // Mode privat tanpa localStorage: biarkan tema terang.
+        }
+      })();
+    </script>
     <link rel="icon" type="image/png" href="%BASE_URL%icon.png" />
     <title>Wallet Wise — Keuangan lebih teratur</title>
   </head>

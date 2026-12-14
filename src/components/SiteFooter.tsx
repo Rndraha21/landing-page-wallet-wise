@@ -13,7 +13,7 @@ export function SiteFooter() {
     <footer
       id="download"
       aria-labelledby="footer-title"
-      className="bg-neutral-dark px-5 py-10 text-white sm:px-8 sm:py-12"
+      className="hero-surface px-5 py-10 text-white sm:px-8 sm:py-12"
     >
       <div className="mx-auto grid w-full max-w-7xl gap-8 md:grid-cols-[1fr_auto] md:items-start">
         <div className="max-w-xl">
