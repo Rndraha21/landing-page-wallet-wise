@@ -451,21 +451,50 @@ html.dark .site-header[data-scrolled] .site-dock {
   bottom: 4px;
   left: 27px;
   height: 2px;
-  overflow: hidden;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--border) 70%, transparent);
   pointer-events: none;
+  container-type: inline-size;
 }
 
 .site-dock-progress i {
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(108px, calc(var(--p, 0) * 100cqw));
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
-  box-shadow: 0 0 10px var(--primary);
-  transform: scaleX(0);
-  transform-origin: left;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 40%, transparent) 42%,
+    var(--primary) 86%,
+    var(--secondary)
+  );
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary) 55%, transparent));
+  opacity: calc(var(--on, 0) * 0.6);
+  transform: translateX(calc(var(--p, 0) * 100cqw - 100%));
+  transition: opacity 0.35s ease;
+  animation: comet-pulse 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.site-dock-progress i::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary-hover) 68%, white);
+  box-shadow:
+    0 0 10px var(--primary),
+    0 0 22px color-mix(in srgb, var(--primary) 55%, transparent);
+  transform: translate(50%, -50%);
+}
+
+.site-header[data-scrolling] .site-dock-progress i {
+  opacity: calc(var(--on, 0) * 1);
 }
 
 .site-menu-backdrop {
@@ -627,6 +656,16 @@ html.dark .site-menu {
   }
 }
 
+@keyframes comet-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--primary) 45%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--primary) 70%, transparent));
+  }
+}
+
 @keyframes cta-sheen {
   0%,
   58% {
@@ -667,6 +706,7 @@ html.dark .site-menu {
   .site-dock-pill,
   .site-version::before,
   .site-cta::after,
+  .site-dock-progress i,
   .site-menu,
   .site-menu-backdrop,
   .site-menu nav a,
@@ -682,6 +722,7 @@ html.dark .site-menu {
   .site-cta,
   .site-cta-icon,
   .site-burger span,
+  .site-dock-progress i,
   .theme-toggle {
     transition: none;
   }

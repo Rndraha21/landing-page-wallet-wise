@@ -89,19 +89,31 @@ export function SiteHeader() {
     };
   }, []);
 
-  // Scroll progress hairline + a stronger glass once the page moves.
+  // Comet progress: follows the scroll position and glows while moving.
   useEffect(() => {
     let frame = 0;
+    let idle = 0;
     const paint = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      if (progress.current) {
-        progress.current.style.transform = `scaleX(${value})`;
+      const bar = progress.current;
+      if (bar) {
+        bar.style.setProperty("--p", value.toFixed(4));
+        bar.style.setProperty("--on", value > 0.004 ? "1" : "0");
       }
       header.current?.toggleAttribute("data-scrolled", window.scrollY > 16);
     };
     const schedule = () => {
+      const root = header.current;
+      if (root) {
+        root.setAttribute("data-scrolling", "");
+        window.clearTimeout(idle);
+        idle = window.setTimeout(
+          () => root.removeAttribute("data-scrolling"),
+          900,
+        );
+      }
       if (!frame) frame = requestAnimationFrame(paint);
     };
     paint();
@@ -109,6 +121,8 @@ export function SiteHeader() {
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(idle);
+      header.current?.removeAttribute("data-scrolling");
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
