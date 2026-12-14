@@ -1,7 +1,4 @@
 {
-  "notes": [
-    "Update terbaru untuk meningkatkan pengalaman pengguna",
-    "Perbaikan tampilan dan stabilitas"
-  ],
+  "notes": ["Update migrasi database", "Perbaikan bug", "Peningkatan performa"],
   "mandatory": false
 }
