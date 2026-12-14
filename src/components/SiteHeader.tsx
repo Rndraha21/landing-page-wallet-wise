@@ -138,13 +138,41 @@ export function SiteHeader() {
     };
   }, [menuOpen]);
 
+  // Lock the page behind the mobile sheet without a scrollbar jump.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
+    const previousPadding = body.style.paddingRight;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    body.style.overflow = "hidden";
+    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+    return () => {
+      body.style.overflow = previousOverflow;
+      body.style.paddingRight = previousPadding;
+    };
+  }, [menuOpen]);
+
   return (
     <header
       ref={header}
       className="site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
     >
       <div ref={shell} className="relative mx-auto w-full max-w-7xl">
-        <div className="site-dock">
+        <div
+          className="site-dock"
+          onPointerMove={(event) => {
+            const box = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty(
+              "--glow-x",
+              `${event.clientX - box.left}px`,
+            );
+            event.currentTarget.style.setProperty(
+              "--glow-y",
+              `${event.clientY - box.top}px`,
+            );
+          }}
+        >
           <a
             href="#beranda"
             aria-label="Wallet Wise, kembali ke beranda"
@@ -192,11 +220,11 @@ export function SiteHeader() {
               className="site-cta hidden md:inline-flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Unduh APK
-              <Download aria-hidden="true" />
+              <Download aria-hidden="true" className="site-cta-icon" />
             </a>
             <button
               type="button"
-              className="site-burger md:hidden"
+              className="site-burger grid md:hidden"
               aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
               aria-expanded={menuOpen}
               aria-controls="site-menu"
@@ -213,36 +241,44 @@ export function SiteHeader() {
         </div>
 
         {menuOpen && (
-          <div id="site-menu" className="site-menu md:hidden">
-            <nav aria-label="Navigasi seluler">
-              {navigation.map((item) => (
+          <>
+            <div
+              aria-hidden="true"
+              className="site-menu-backdrop md:hidden"
+              onClick={() => setMenuOpen(false)}
+            />
+            <div id="site-menu" className="site-menu md:hidden">
+              <nav aria-label="Navigasi seluler">
+                {navigation.map((item, index) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active === item.href ? "location" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    style={{ animationDelay: `${70 + index * 55}ms` }}
+                    className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    {item.label}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ))}
+              </nav>
+              <div className="site-menu-foot">
+                <span className="site-version">
+                  v{APK_VERSION} · APK {APK_FILE_SIZE}
+                </span>
                 <a
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active === item.href ? "location" : undefined}
+                  href={APK_DOWNLOAD_URL}
+                  download={APK_FILENAME}
+                  className="site-cta inline-flex justify-center"
                   onClick={() => setMenuOpen(false)}
-                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  {item.label}
-                  <ArrowUpRight aria-hidden="true" />
+                  Unduh APK
+                  <Download aria-hidden="true" className="site-cta-icon" />
                 </a>
-              ))}
-            </nav>
-            <div className="site-menu-foot">
-              <span className="site-version">
-                v{APK_VERSION} · APK {APK_FILE_SIZE}
-              </span>
-              <a
-                href={APK_DOWNLOAD_URL}
-                download={APK_FILENAME}
-                className="site-cta justify-center"
-                onClick={() => setMenuOpen(false)}
-              >
-                Unduh APK
-                <Download aria-hidden="true" />
-              </a>
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
     </header>

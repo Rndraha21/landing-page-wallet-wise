@@ -127,6 +127,8 @@ a {
 /* ---------- Glass dock navigation ---------- */
 .site-dock {
   position: relative;
+  z-index: 2;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -142,6 +144,32 @@ a {
     background 0.35s ease,
     border-color 0.35s ease,
     box-shadow 0.35s ease;
+}
+
+/* Cursor spotlight inside the capsule. */
+.site-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--glow-x, 50%) var(--glow-y, 0%),
+    color-mix(in srgb, var(--primary) 20%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.site-dock:hover::before {
+  opacity: 1;
+}
+
+.site-dock > :not(.site-dock-progress) {
+  position: relative;
+  z-index: 1;
 }
 
 html.dark .site-dock {
@@ -180,11 +208,11 @@ html.dark .site-header[data-scrolled] .site-dock {
 }
 
 .site-brand-mark {
+  position: relative;
   display: grid;
   place-items: center;
   width: 33px;
   height: 33px;
-  overflow: hidden;
   border-radius: 11px;
   background: conic-gradient(
     from 205deg,
@@ -195,11 +223,36 @@ html.dark .site-header[data-scrolled] .site-dock {
   box-shadow:
     0 10px 22px -10px var(--primary),
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease;
+}
+
+.site-brand-mark::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+  animation: brand-ping 2.8s ease-in-out infinite;
+}
+
+.site-brand:hover .site-brand-mark {
+  transform: rotate(-6deg) scale(1.06);
+  box-shadow:
+    0 14px 28px -10px var(--primary),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .site-brand-mark img {
   width: 100%;
   height: 100%;
+  border-radius: inherit;
   object-fit: cover;
 }
 
@@ -220,7 +273,11 @@ html.dark .site-header[data-scrolled] .site-dock {
   border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--primary) 15%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 22px color-mix(in srgb, var(--primary) 18%, transparent);
+  will-change: transform, width;
+  animation: pill-breathe 3.4s ease-in-out infinite;
   opacity: 0;
   transition:
     transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
@@ -239,12 +296,18 @@ html.dark .site-header[data-scrolled] .site-dock {
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.25s ease;
+  transition:
+    color 0.25s ease,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .site-dock-links a:hover,
 .site-dock-links a[aria-current="location"] {
   color: var(--neutral-dark);
+}
+
+.site-dock-links a:hover {
+  transform: translateY(-1px);
 }
 
 .site-dock-actions {
@@ -256,6 +319,7 @@ html.dark .site-header[data-scrolled] .site-dock {
 
 .site-version {
   align-items: center;
+  gap: 6px;
   padding: 5px 8px;
   border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
   border-radius: 999px;
@@ -268,8 +332,21 @@ html.dark .site-header[data-scrolled] .site-dock {
   white-space: nowrap;
 }
 
+.site-version::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  animation: version-pulse 2.6s ease-in-out infinite;
+}
+
 .site-cta {
-  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   align-items: center;
   gap: 7px;
   padding: 9px 15px;
@@ -289,9 +366,33 @@ html.dark .site-header[data-scrolled] .site-dock {
     filter 0.25s ease;
 }
 
+.site-cta::after {
+  content: "";
+  position: absolute;
+  inset: -40% -70%;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 62%
+  );
+  transform: translateX(-130%) rotate(8deg);
+  animation: cta-sheen 5.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
 .site-cta svg {
   width: 14px;
   height: 14px;
+}
+
+.site-cta-icon {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.site-cta:hover .site-cta-icon {
+  transform: translateY(2px);
 }
 
 .site-cta:hover {
@@ -303,7 +404,6 @@ html.dark .site-header[data-scrolled] .site-dock {
 }
 
 .site-burger {
-  display: grid;
   place-items: center;
   width: 34px;
   height: 34px;
@@ -312,6 +412,15 @@ html.dark .site-header[data-scrolled] .site-dock {
   border-radius: 11px;
   background: color-mix(in srgb, var(--primary) 12%, transparent);
   cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.site-burger:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
 }
 
 .site-burger span {
@@ -355,7 +464,19 @@ html.dark .site-header[data-scrolled] .site-dock {
   transform-origin: left;
 }
 
+.site-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+  backdrop-filter: blur(5px);
+  animation: backdrop-in 0.3s ease both;
+}
+
 .site-menu {
+  position: relative;
+  z-index: 2;
   margin-top: 8px;
   padding: 10px;
   border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
@@ -429,16 +550,147 @@ html.dark .site-menu {
   }
 }
 
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dock-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.96);
+    filter: blur(7px);
+  }
+}
+
+@keyframes brand-land {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-30deg);
+  }
+}
+
+@keyframes actions-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes brand-ping {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.72);
+    opacity: 0.5;
+  }
+}
+
+@keyframes pill-breathe {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 0 18px color-mix(in srgb, var(--primary) 14%, transparent);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 0 28px color-mix(in srgb, var(--primary) 28%, transparent);
+  }
+}
+
+@keyframes version-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes cta-sheen {
+  0%,
+  58% {
+    transform: translateX(-130%) rotate(8deg);
+  }
+  100% {
+    transform: translateX(130%) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-dock {
+    animation: dock-arrive 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.06) both;
+  }
+
+  .site-brand-mark {
+    animation: brand-land 0.85s cubic-bezier(0.2, 0.9, 0.25, 1.08) 0.08s both;
+  }
+
+  .site-dock-actions {
+    animation: actions-in 0.6s ease 0.18s both;
+  }
+
+  .site-menu nav a {
+    animation: menu-item-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .site-menu-foot {
+    animation: menu-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .site-menu {
-    animation: none;
+  .site-dock,
+  .site-dock::before,
+  .site-brand-mark,
+  .site-brand-mark::after,
+  .site-dock-pill,
+  .site-version::before,
+  .site-cta::after,
+  .site-menu,
+  .site-menu-backdrop,
+  .site-menu nav a,
+  .site-menu-foot,
+  .theme-toggle {
+    animation: none !important;
   }
 
   .site-dock,
+  .site-dock::before,
+  .site-brand-mark,
   .site-dock-pill,
   .site-cta,
-  .site-burger span {
+  .site-cta-icon,
+  .site-burger span,
+  .theme-toggle {
     transition: none;
+  }
+
+  .site-dock-links a:hover {
+    transform: none;
+  }
+
+  .site-cta:hover,
+  .theme-toggle:hover,
+  .theme-toggle:active,
+  .site-brand:hover .site-brand-mark {
+    transform: none;
   }
 }
 
@@ -459,9 +711,27 @@ html.dark :is(.apk-download, a.bg-primary, button.bg-primary) {
 }
 
 /* ---------- Theme toggle ---------- */
+.theme-toggle {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(12deg) scale(1.06);
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+}
+
 .theme-toggle-sun,
 .theme-toggle-moon {
   position: absolute;
+  inset: 0;
+  margin: auto;
   transition:
     opacity 0.3s ease,
     transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
