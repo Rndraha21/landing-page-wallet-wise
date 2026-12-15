@@ -117,7 +117,7 @@ export function SpendingStory() {
   return (
     <section aria-labelledby="spending-title" className="story spending">
       <div className="story-grid">
-        <div className="story-copy">
+        <div className="story-copy parallax-layer" data-parallax="-0.05" data-parallax-clamp="40">
           <p className="kicker">Simulasi pengeluaran</p>
           <h2 id="spending-title">
             Cuma segelas kopi.
@@ -156,7 +156,12 @@ export function SpendingStory() {
             </label>
           </div>
         </div>
-        <div className="coffee-chart" data-draw>
+        <div
+          className="coffee-chart parallax-layer"
+          data-draw
+          data-parallax="0.12"
+          data-parallax-clamp="84"
+        >
           <Coffee aria-hidden="true" size={36} />
           <p>Total dalam 4 minggu</p>
           <output key={total} aria-live="polite">
@@ -340,7 +345,13 @@ export function ReceiptStory() {
       id="scan"
     >
       <div className="story-grid">
-        <div className="receipt-scene" data-draw aria-hidden="true">
+        <div
+          className="receipt-scene parallax-layer"
+          data-draw
+          data-parallax="0.11"
+          data-parallax-clamp="76"
+          aria-hidden="true"
+        >
           <svg viewBox="0 0 500 440" fill="none" className="receipt-orbit">
             <path
               className="draw-path"
@@ -375,7 +386,7 @@ export function ReceiptStory() {
             </span>
           </div>
         </div>
-        <div className="story-copy">
+        <div className="story-copy parallax-layer" data-parallax="-0.05" data-parallax-clamp="36">
           <p className="kicker">Scan struk dengan AI · Android</p>
           <h2 id="scan-title">
             Struk panjang?

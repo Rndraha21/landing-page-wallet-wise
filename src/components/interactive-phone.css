@@ -199,13 +199,17 @@ body:has(.demo-stage.is-large),
 body:has(.demo-confirm[open]) {
   overflow: hidden;
 }
+body:has(.demo-stage.is-large) .site-header {
+  opacity: 0;
+  pointer-events: none;
+}
 .demo-stage.is-large {
   position: fixed;
   inset: 0;
   height: 100dvh;
   background: #031d19e6;
   backdrop-filter: blur(12px);
-  z-index: 100;
+  z-index: 200;
   perspective: none;
   gap: 10px;
   padding: 12px;

@@ -15,10 +15,42 @@ export function HeroSection() {
     <section
       id="beranda"
       aria-labelledby="hero-title"
-      className="hero-surface px-5 pb-8 pt-28 sm:px-8 sm:pt-32 sm:pb-10 lg:pb-12"
+      className="hero-surface relative px-5 pb-8 pt-28 sm:px-8 sm:pt-32 sm:pb-10 lg:pb-12"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 min-[850px]:grid-cols-[1.04fr_0.96fr] lg:gap-4">
-        <div className="max-w-2xl py-3 lg:py-8">
+      <div aria-hidden="true" className="hero-parallax pointer-events-none absolute inset-0 overflow-clip">
+        <span
+          className="parallax-layer hero-orb hero-orb-a"
+          data-parallax="0.18"
+          data-parallax-clamp="150"
+        />
+        <span
+          className="parallax-layer hero-orb hero-orb-b"
+          data-parallax="0.28"
+          data-parallax-clamp="190"
+        />
+        <span
+          className="parallax-layer hero-ring hero-ring-a"
+          data-parallax="-0.12"
+          data-parallax-clamp="110"
+        />
+        <span
+          className="parallax-layer hero-ring hero-ring-b"
+          data-parallax="0.2"
+          data-parallax-clamp="140"
+        />
+        <span
+          className="parallax-layer hero-grid"
+          data-parallax="0.06"
+          data-parallax-clamp="60"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 min-[850px]:grid-cols-[1.04fr_0.96fr] lg:gap-4">
+        <div
+          className="parallax-layer max-w-2xl py-3 lg:py-8"
+          data-parallax="-0.06"
+          data-parallax-clamp="48"
+        >
           <h1
             id="hero-title"
             className="text-[clamp(2.65rem,6vw,5.1rem)] font-extrabold leading-[1.03] tracking-tight text-white"
@@ -55,7 +87,9 @@ export function HeroSection() {
           </p>
         </div>
 
-        <InteractivePhone expanded={expanded} setExpanded={setExpanded} />
+        <div>
+          <InteractivePhone expanded={expanded} setExpanded={setExpanded} />
+        </div>
       </div>
     </section>
   );
