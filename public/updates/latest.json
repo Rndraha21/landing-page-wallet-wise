@@ -1,4 +1,4 @@
 {
-  "notes": ["Update migrasi database", "Perbaikan bug", "Peningkatan performa"],
-  "mandatory": false
+  "notes": ["Penambahan pie chart", "Perbaikan bug", "Perbaikan tampilan"],
+  "mandatory": true
 }
