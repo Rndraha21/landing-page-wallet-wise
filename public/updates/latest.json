@@ -1,4 +1,9 @@
 {
-  "notes": ["Penambahan pie chart", "Perbaikan bug", "Perbaikan tampilan"],
+  "notes": [
+    "Penambahan pie chart",
+    "Update behavior pada pie chart",
+    "Perbaikan bug",
+    "Perbaikan tampilan"
+  ],
   "mandatory": true
 }
