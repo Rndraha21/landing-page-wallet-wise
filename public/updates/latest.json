@@ -1,9 +1,9 @@
 {
   "notes": [
-    "Menambahkan pie chart untuk melihat persentase pemasukan dan pengeluaran berdasarkan kategori",
-    "Memperbarui grafik kategori dengan legenda nominal dan sorotan kategori terpilih",
-    "Transaksi baru kini menampilkan konfirmasi dan struk dengan animasi",
-    "Memindahkan tombol Edit dan Hapus ke bilah bawah halaman struk",
+    "Menampilkan konfirmasi dan animasi struk setelah transaksi baru dibuat",
+    "Memindahkan tombol Simpan transaksi ke bilah bawah",
+    "Menambahkan tombol Selesai pada struk transaksi baru serta memindahkan aksi Edit dan Hapus ke bilah bawah",
+    "Memperbarui ikon navigasi bawah menggunakan Ionicons",
     "Perbaikan tampilan dan pengalaman penggunaan"
   ],
   "mandatory": true
