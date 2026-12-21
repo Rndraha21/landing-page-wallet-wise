@@ -1,9 +1,10 @@
 {
   "notes": [
-    "Penambahan pie chart",
-    "Update behavior pada pie chart",
-    "Perbaikan bug",
-    "Perbaikan tampilan"
+    "Menambahkan pie chart untuk melihat persentase pemasukan dan pengeluaran berdasarkan kategori",
+    "Memperbarui grafik kategori dengan legenda nominal dan sorotan kategori terpilih",
+    "Transaksi baru kini menampilkan konfirmasi dan struk dengan animasi",
+    "Memindahkan tombol Edit dan Hapus ke bilah bawah halaman struk",
+    "Perbaikan tampilan dan pengalaman penggunaan"
   ],
   "mandatory": true
 }
