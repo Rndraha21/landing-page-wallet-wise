@@ -35,6 +35,16 @@ const offers = {
     "Pengingat harian",
     "Tentukan jam pengingat supaya kamu tidak lupa mencatat transaksi.",
   ],
+  transactionSummary: [
+    Bell,
+    "Ringkasan transaksi",
+    "Lihat ringkasan transaksi dan notifikasi keuanganmu dengan lebih praktis.",
+  ],
+  financialSummary: [
+    Bell,
+    "Ringkasan keuangan",
+    "Atur ringkasan transaksi otomatis sesuai frekuensi dan waktu pilihanmu.",
+  ],
   widget: [
     PanelsTopLeft,
     "Widget Wallet Wise",
@@ -108,10 +118,25 @@ export function Offers() {
         'label[for="settings-avatar"],#settings-avatar',
       );
       const reminder = e.target.closest('[aria-label="Pengingat harian"]');
-      if (!avatar && !reminder) return;
+      const transactionSummary = e.target.closest(
+        '[data-tour="notifications-btn"]',
+      );
+      const financialSummary = e.target.closest(
+        'button[role="switch"][aria-label="Ringkasan keuangan"]',
+      );
+      if (!avatar && !reminder && !transactionSummary && !financialSummary)
+        return;
       e.preventDefault();
       e.stopPropagation();
-      offer(avatar ? "avatar" : "reminder");
+      offer(
+        avatar
+          ? "avatar"
+          : reminder
+            ? "reminder"
+            : transactionSummary
+              ? "transactionSummary"
+              : "financialSummary",
+      );
     }
     window.addEventListener("offer", open);
     document.addEventListener("click", intercept, true);
